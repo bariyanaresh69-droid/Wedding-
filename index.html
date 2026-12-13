@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#2b0610" />
+  <meta name="theme-color" content="#9d174d" />
   <title>શુભ લગ્ન આમંત્રણ - ચી. કલ્પેશસિંહ & ચી. મીરાબા</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Gujarati:wght@500;700&display=swap');
@@ -17,12 +17,15 @@
     html, body {
       min-height: 100%;
       font-family: 'Noto Serif Gujarati', serif;
-      background: radial-gradient(circle at top, #4a0b1d 0%, #1c040c 65%, #0d0206 100%);
-      color: #fff8eb;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(250, 204, 21, 0.35), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(251, 146, 60, 0.35), transparent 45%),
+        linear-gradient(155deg, #881337 0%, #be123c 45%, #d97706 100%);
+      color: #fffdf7;
       overflow-x: hidden;
     }
 
-    /* Falling petals & stars layer */
+    /* Custom SVG falling flowers & twinkling stars */
     .fx-layer {
       position: fixed;
       inset: 0;
@@ -31,32 +34,70 @@
       z-index: 1;
     }
 
-    .falling-item {
+    .fx-drop {
       position: absolute;
-      top: -40px;
-      user-select: none;
-      animation: fall linear infinite;
-      filter: drop-shadow(0 0 6px rgba(255, 215, 110, 0.45));
+      top: -50px;
+      will-change: transform, opacity;
+      animation: dropSway var(--dur, 7s) linear var(--delay, 0s) infinite;
     }
 
-    @keyframes fall {
+    .fx-inner {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .fx-flower .fx-inner {
+      animation: petalSpin var(--spin-dur, 4.5s) ease-in-out infinite alternate;
+      filter: drop-shadow(0 4px 10px rgba(250, 204, 21, 0.45));
+    }
+
+    .fx-star .fx-inner {
+      animation: starTwinkle var(--twinkle-dur, 1.8s) ease-in-out infinite alternate;
+      filter: drop-shadow(0 0 10px rgba(254, 249, 195, 0.95));
+    }
+
+    @keyframes dropSway {
       0% {
-        transform: translateY(-40px) translateX(0) rotate(0deg);
+        transform: translate3d(0, -50px, 0);
         opacity: 0;
       }
       12% {
-        opacity: 0.95;
+        opacity: 1;
+      }
+      50% {
+        transform: translate3d(var(--sway, 24px), 50vh, 0);
       }
       88% {
-        opacity: 0.9;
+        opacity: 0.95;
       }
       100% {
-        transform: translateY(105vh) translateX(28px) rotate(360deg);
+        transform: translate3d(calc(var(--sway, 24px) * -0.5), 108vh, 0);
         opacity: 0;
       }
     }
 
-    /* Single screen centered card */
+    @keyframes petalSpin {
+      0% {
+        transform: rotate(-18deg) scale(0.95);
+      }
+      100% {
+        transform: rotate(22deg) scale(1.06);
+      }
+    }
+
+    @keyframes starTwinkle {
+      0% {
+        transform: scale(0.65) rotate(0deg);
+        opacity: 0.45;
+      }
+      100% {
+        transform: scale(1.2) rotate(45deg);
+        opacity: 1;
+      }
+    }
+
+    /* Borderless single-screen stage */
     .stage {
       position: relative;
       z-index: 2;
@@ -64,60 +105,56 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 10px;
+      padding: 12px 16px;
     }
 
     .card {
       width: 100%;
       max-width: 440px;
-      background: linear-gradient(165deg, rgba(66, 10, 26, 0.92), rgba(28, 4, 12, 0.95));
-      border: 1.5px solid rgba(251, 191, 36, 0.65);
-      border-radius: 22px;
-      padding: 14px 16px;
-      box-shadow:
-        0 0 28px rgba(245, 158, 11, 0.18),
-        0 18px 40px rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(8px);
+      background: linear-gradient(170deg, rgba(255, 251, 235, 0.16), rgba(255, 255, 255, 0.06));
+      border-radius: 26px;
+      padding: 18px 16px;
+      box-shadow: 0 20px 50px rgba(69, 10, 24, 0.38);
+      backdrop-filter: blur(10px);
       text-align: center;
     }
 
     .mantra {
-      font-size: 12px;
-      color: #fcd34d;
-      letter-spacing: 0.5px;
+      font-size: 13px;
+      color: #fef08a;
+      letter-spacing: 0.6px;
+      font-weight: 700;
+      text-shadow: 0 2px 10px rgba(250, 204, 21, 0.65);
     }
 
     .title {
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 700;
-      color: #fff;
-      margin: 2px 0 8px;
+      color: #ffffff;
+      margin: 2px 0 12px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
     }
 
-    /* Glowing couple names */
     .couple-panel {
-      background: rgba(255, 215, 110, 0.07);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      border-radius: 16px;
-      padding: 10px 8px;
+      padding: 8px 6px 12px;
       margin-bottom: 10px;
     }
 
     .shimmer-name {
-      font-size: 22px;
+      font-size: 25px;
       font-weight: 700;
       background: linear-gradient(
-        110deg,
-        #fbbf24 15%,
-        #ffffff 45%,
-        #f59e0b 65%,
-        #fde68a 85%
+        105deg,
+        #fde047 10%,
+        #ffffff 42%,
+        #facc15 62%,
+        #fef9c3 88%
       );
       background-size: 220% auto;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      animation: shine 3s linear infinite, glowPulse 2.4s ease-in-out infinite alternate;
+      animation: shine 2.8s linear infinite, goldGlow 2.2s ease-in-out infinite alternate;
       line-height: 1.3;
     }
 
@@ -127,107 +164,107 @@
       }
     }
 
-    @keyframes glowPulse {
+    @keyframes goldGlow {
       from {
-        filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.35));
+        filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.55));
       }
       to {
-        filter: drop-shadow(0 0 12px rgba(253, 224, 71, 0.85));
+        filter: drop-shadow(0 0 16px rgba(254, 249, 195, 0.95));
       }
     }
 
     .sub-line {
       font-size: 11px;
-      color: #f3d59b;
-      opacity: 0.9;
+      color: #fef9c3;
+      opacity: 0.92;
     }
 
     .weds-tag {
       display: inline-block;
-      margin: 4px 0;
-      padding: 1px 12px;
-      font-size: 11px;
+      margin: 6px 0;
+      padding: 2px 14px;
+      font-size: 12px;
+      font-weight: 700;
       border-radius: 999px;
-      background: rgba(245, 158, 11, 0.2);
-      border: 1px solid rgba(251, 191, 36, 0.5);
-      color: #fde68a;
+      background: linear-gradient(90deg, #facc15, #fb923c);
+      color: #4c0519;
+      box-shadow: 0 4px 14px rgba(250, 204, 21, 0.45);
     }
 
     .date-strip {
-      background: linear-gradient(90deg, rgba(180, 83, 9, 0.35), rgba(217, 119, 6, 0.55), rgba(180, 83, 9, 0.35));
-      border: 1px solid rgba(251, 191, 36, 0.55);
-      border-radius: 12px;
-      padding: 7px 10px;
-      margin-bottom: 10px;
+      background: linear-gradient(90deg, #facc15, #fef08a, #f59e0b);
+      color: #4c0519;
+      border-radius: 16px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 20px rgba(250, 204, 21, 0.35);
     }
 
     .date-strip strong {
       display: block;
-      font-size: 16px;
-      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
     }
 
     .date-strip span {
       font-size: 11px;
-      color: #fde68a;
+      font-weight: 700;
+      opacity: 0.9;
     }
 
-    /* Compact countdown */
     .timer-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
+      gap: 7px;
+      margin-bottom: 12px;
     }
 
     .t-box {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(251, 191, 36, 0.3);
-      border-radius: 10px;
-      padding: 5px 2px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 13px;
+      padding: 6px 3px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
 
     .t-box b {
       display: block;
-      font-size: 15px;
-      color: #fcd34d;
+      font-size: 16px;
+      color: #fef08a;
+      text-shadow: 0 0 8px rgba(254, 240, 138, 0.5);
     }
 
     .t-box small {
       font-size: 10px;
-      color: #f5e6c8;
+      color: #fffdf7;
     }
 
-    /* Compact placeholders */
     .info-mini {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      gap: 8px;
       text-align: left;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
     .mini-box {
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(251, 191, 36, 0.25);
-      border-radius: 10px;
-      padding: 7px 9px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 8px 10px;
       font-size: 11px;
     }
 
     .mini-box .lbl {
-      color: #fbbf24;
+      color: #fef08a;
       font-weight: 700;
       display: block;
       margin-bottom: 2px;
     }
 
     .mini-box .val {
-      color: #f5ebe0;
-      opacity: 0.92;
+      color: #ffffff;
+      opacity: 0.95;
     }
 
-    /* Compact buttons */
     .actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -235,8 +272,8 @@
     }
 
     .act-btn {
-      padding: 9px 10px;
-      border-radius: 11px;
+      padding: 10px 10px;
+      border-radius: 13px;
       font-size: 12px;
       font-weight: 700;
       text-decoration: none;
@@ -246,22 +283,24 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
     }
 
     .map-btn {
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: #1f090f;
+      background: linear-gradient(135deg, #fef08a, #f59e0b);
+      color: #4c0519;
     }
 
     .wa-btn {
-      background: linear-gradient(135deg, #22c55e, #15803d);
-      color: #fff;
+      background: linear-gradient(135deg, #4ade80, #16a34a);
+      color: #ffffff;
     }
 
     .foot-credit {
-      margin-top: 8px;
+      margin-top: 10px;
       font-size: 10px;
-      color: rgba(253, 230, 138, 0.65);
+      color: #fef9c3;
+      opacity: 0.85;
     }
   </style>
 </head>
@@ -316,22 +355,63 @@
   </main>
 
   <script>
-    // Falling flowers and shining stars
     const fxLayer = document.getElementById("fxLayer");
-    const symbols = ["🌸", "🌺", "🌼", "✨", "⭐", "✦"];
 
-    for (let i = 0; i < 26; i++) {
+    const flowerSvgs = [
+      // Golden Marigold / Lotus-style 5-petal SVG
+      `<svg class="fx-inner" viewBox="0 0 64 64" fill="none">
+        <path d="M32 6C38 14 42 22 32 31C22 22 26 14 32 6Z" fill="#fde047"/>
+        <path d="M56 24C46 25 38 28 32 32C40 37 49 36 56 24Z" fill="#fbbf24"/>
+        <path d="M48 52C42 44 37 38 32 32C30 41 34 49 48 52Z" fill="#f59e0b"/>
+        <path d="M16 52C22 44 27 38 32 32C34 41 30 49 16 52Z" fill="#fb923c"/>
+        <path d="M8 24C18 25 26 28 32 32C24 37 15 36 8 24Z" fill="#fcd34d"/>
+        <circle cx="32" cy="32" r="7" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+      </svg>`,
+      // Rose-Gold / Pinkish-Gold Blossom SVG
+      `<svg class="fx-inner" viewBox="0 0 64 64" fill="none">
+        <ellipse cx="32" cy="15" rx="9" ry="12" fill="#fda4af"/>
+        <ellipse cx="48" cy="27" rx="12" ry="9" transform="rotate(18 48 27)" fill="#fb7185"/>
+        <ellipse cx="42" cy="46" rx="11" ry="8" transform="rotate(-20 42 46)" fill="#f43f5e"/>
+        <ellipse cx="22" cy="46" rx="11" ry="8" transform="rotate(20 22 46)" fill="#fb7185"/>
+        <ellipse cx="16" cy="27" rx="12" ry="9" transform="rotate(-18 16 27)" fill="#fda4af"/>
+        <circle cx="32" cy="32" r="6.5" fill="#fef08a"/>
+      </svg>`
+    ];
+
+    const starSvgs = [
+      // 4-point sparkle star SVG
+      `<svg class="fx-inner" viewBox="0 0 64 64" fill="none">
+        <path d="M32 4C34.5 21 43 29.5 60 32C43 34.5 34.5 43 32 60C29.5 43 21 34.5 4 32C21 29.5 29.5 21 32 4Z" fill="#fef9c3"/>
+        <circle cx="32" cy="32" r="4" fill="#ffffff"/>
+      </svg>`,
+      // Crisp golden star SVG
+      `<svg class="fx-inner" viewBox="0 0 64 64" fill="none">
+        <path d="M32 6L39.5 22.5L57.5 24.8L44.2 37L47.6 54.8L32 45.8L16.4 54.8L19.8 37L6.5 24.8L24.5 22.5L32 6Z" fill="#fde047"/>
+      </svg>`
+    ];
+
+    for (let i = 0; i < 24; i++) {
+      const isStar = i % 3 === 1;
       const el = document.createElement("div");
-      el.className = "falling-item";
-      el.textContent = symbols[i % symbols.length];
-      el.style.left = (Math.random() * 100) + "%";
-      el.style.fontSize = (12 + Math.random() * 12) + "px";
-      el.style.animationDuration = (5 + Math.random() * 6) + "s";
-      el.style.animationDelay = (Math.random() * 6) + "s";
+      el.className = `fx-drop ${isStar ? "fx-star" : "fx-flower"}`;
+
+      const size = isStar ? (16 + Math.random() * 12) : (22 + Math.random() * 14);
+      el.style.width = size + "px";
+      el.style.height = size + "px";
+      el.style.left = (Math.random() * 96) + "%";
+      el.style.setProperty("--dur", (5.5 + Math.random() * 5) + "s");
+      el.style.setProperty("--delay", (Math.random() * 5.5) + "s");
+      el.style.setProperty("--sway", ((Math.random() > 0.5 ? 1 : -1) * (18 + Math.random() * 24)) + "px");
+      el.style.setProperty("--spin-dur", (3 + Math.random() * 2.5) + "s");
+      el.style.setProperty("--twinkle-dur", (1.2 + Math.random() * 1.4) + "s");
+
+      el.innerHTML = isStar
+        ? starSvgs[i % starSvgs.length]
+        : flowerSvgs[i % flowerSvgs.length];
+
       fxLayer.appendChild(el);
     }
 
-    // Countdown to 12 Feb 2027
     const targetDate = new Date("February 12, 2027 09:00:00").getTime();
 
     function updateTimer() {
@@ -340,7 +420,7 @@
 
       if (diff <= 0) {
         document.getElementById("countdown").innerHTML =
-          "<div style='grid-column:span 4;font-size:13px;font-weight:700;color:#fde68a;padding:6px;'>શુભ લગ્ન પ્રસંગ શરૂ થઈ ગયો છે!</div>";
+          "<div style='grid-column:span 4;font-size:13px;font-weight:700;color:#fef08a;padding:6px;'>શુભ લગ્ન પ્રસંગ શરૂ થઈ ગયો છે!</div>";
         return;
       }
 
