@@ -18,45 +18,19 @@
       min-height: 100%;
       font-family: 'Noto Serif Gujarati', serif;
       background:
-        radial-gradient(circle at 50% 10%, rgba(254, 240, 138, 0.22), transparent 46%),
-        radial-gradient(circle at 18% 85%, rgba(250, 204, 21, 0.15), transparent 42%),
-        linear-gradient(180deg, #08080c 0%, #040406 55%, #020203 100%);
-      color: #fffdf7;
+        radial-gradient(circle at 50% 10%, rgba(250, 204, 21, 0.14), transparent 46%),
+        linear-gradient(180deg, #070709 0%, #040405 60%, #020203 100%);
+      color: #f5f5f4;
       overflow-x: hidden;
     }
 
-    .aura {
-      position: fixed;
-      width: 350px;
-      height: 350px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(254, 240, 138, 0.24), transparent 70%);
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      z-index: 1;
-      animation: auraPulse 3.6s ease-in-out infinite alternate;
-    }
-
-    @keyframes auraPulse {
-      from {
-        transform: translate(-50%, -50%) scale(0.94);
-        opacity: 0.7;
-      }
-      to {
-        transform: translate(-50%, -50%) scale(1.12);
-        opacity: 1;
-      }
-    }
-
-    /* Custom SVG falling flowers & twinkling stars */
+    /* Falling flowers & twinkling stars */
     .fx-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
       overflow: hidden;
-      z-index: 2;
+      z-index: 1;
     }
 
     .fx-drop {
@@ -74,12 +48,12 @@
 
     .fx-flower .fx-inner {
       animation: petalSpin var(--spin-dur, 4.5s) ease-in-out infinite alternate;
-      filter: drop-shadow(0 4px 12px rgba(254, 240, 138, 0.65));
+      filter: drop-shadow(0 3px 8px rgba(250, 204, 21, 0.35));
     }
 
     .fx-star .fx-inner {
       animation: starTwinkle var(--twinkle-dur, 1.8s) ease-in-out infinite alternate;
-      filter: drop-shadow(0 0 12px rgba(255, 255, 220, 1));
+      filter: drop-shadow(0 0 9px rgba(254, 249, 195, 0.85));
     }
 
     @keyframes dropSway {
@@ -88,13 +62,13 @@
         opacity: 0;
       }
       12% {
-        opacity: 1;
+        opacity: 0.95;
       }
       50% {
         transform: translate3d(var(--sway, 24px), 50vh, 0);
       }
       88% {
-        opacity: 0.95;
+        opacity: 0.9;
       }
       100% {
         transform: translate3d(calc(var(--sway, 24px) * -0.5), 108vh, 0);
@@ -114,10 +88,10 @@
     @keyframes starTwinkle {
       0% {
         transform: scale(0.65) rotate(0deg);
-        opacity: 0.5;
+        opacity: 0.45;
       }
       100% {
-        transform: scale(1.22) rotate(45deg);
+        transform: scale(1.2) rotate(45deg);
         opacity: 1;
       }
     }
@@ -125,7 +99,7 @@
     /* Borderless single-screen stage */
     .stage {
       position: relative;
-      z-index: 3;
+      z-index: 2;
       min-height: 100dvh;
       display: flex;
       align-items: center;
@@ -136,17 +110,15 @@
     .card {
       width: 100%;
       max-width: 440px;
-      background: linear-gradient(165deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+      background: rgba(255, 255, 255, 0.03);
       border-radius: 26px;
       padding: 18px 16px;
-      box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.88),
-        inset 0 1px 0 rgba(254, 240, 138, 0.32);
-      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
       text-align: center;
     }
 
-    /* Ganesha emblem & mantra */
+    /* Refined traditional gold Ganesha */
     .ganesh-wrap {
       display: flex;
       flex-direction: column;
@@ -155,52 +127,32 @@
     }
 
     .ganesh-svg {
-      width: 58px;
-      height: 58px;
-      filter:
-        brightness(1.22)
-        saturate(1.25)
-        drop-shadow(0 0 14px rgba(254, 240, 138, 0.9))
-        drop-shadow(0 0 26px rgba(250, 204, 21, 0.6));
-      animation: ganeshGlow 2.6s ease-in-out infinite alternate;
-    }
-
-    @keyframes ganeshGlow {
-      from {
-        transform: scale(0.98);
-        filter:
-          brightness(1.18)
-          saturate(1.2)
-          drop-shadow(0 0 10px rgba(250, 204, 21, 0.75));
-      }
-      to {
-        transform: scale(1.04);
-        filter:
-          brightness(1.32)
-          saturate(1.3)
-          drop-shadow(0 0 20px rgba(254, 249, 195, 1));
-      }
+      width: 64px;
+      height: 64px;
+      filter: brightness(1.18) drop-shadow(0 0 12px rgba(250, 204, 21, 0.55));
     }
 
     .mantra {
       font-size: 13px;
-      color: #fef08a;
+      color: #eab308;
       letter-spacing: 0.8px;
       font-weight: 700;
-      text-shadow: 0 0 16px rgba(254, 240, 138, 0.95), 0 0 28px rgba(250, 204, 21, 0.65);
     }
 
     .title {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
-      color: #fffef5;
+      color: #f5f5f4;
       margin: 2px 0 10px;
-      text-shadow: 0 0 14px rgba(254, 240, 138, 0.45);
     }
 
+    /* ONLY couple box shines bright gold */
     .couple-panel {
-      padding: 6px 6px 10px;
-      margin-bottom: 10px;
+      background: radial-gradient(circle at center, rgba(250, 204, 21, 0.22), rgba(250, 204, 21, 0.05));
+      border-radius: 20px;
+      padding: 12px 10px;
+      margin-bottom: 12px;
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.35);
     }
 
     .shimmer-name {
@@ -208,7 +160,7 @@
       font-weight: 700;
       background: linear-gradient(
         105deg,
-        #facc15 8%,
+        #f59e0b 8%,
         #ffffff 38%,
         #fef08a 60%,
         #fde047 82%,
@@ -250,67 +202,43 @@
       font-size: 12px;
       font-weight: 700;
       border-radius: 999px;
-      background: linear-gradient(90deg, #fef08a, #facc15, #f59e0b);
+      background: linear-gradient(90deg, #fef08a, #facc15);
       color: #09090b;
-      box-shadow: 0 0 20px rgba(254, 240, 138, 0.75);
-      filter: brightness(1.15);
+      box-shadow: 0 0 16px rgba(254, 240, 138, 0.7);
     }
 
-    /* Merged Date + Countdown block */
+    /* Calm / non-shining date & single-box countdown */
     .date-countdown-box {
-      background: linear-gradient(135deg, #fef08a 0%, #facc15 48%, #eab308 100%);
-      color: #09090b;
-      border-radius: 18px;
-      padding: 10px 10px 9px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #f5f5f4;
+      border-radius: 16px;
+      padding: 10px 12px;
       margin-bottom: 12px;
-      box-shadow:
-        0 0 26px rgba(254, 240, 138, 0.65),
-        0 10px 24px rgba(0, 0, 0, 0.45);
-      filter: brightness(1.12);
     }
 
     .date-countdown-box strong {
       display: block;
       font-size: 17px;
       font-weight: 700;
-      line-height: 1.25;
+      color: #eab308;
     }
 
     .date-sub {
       display: block;
       font-size: 11px;
+      color: #d6d3d1;
+      margin-bottom: 6px;
+    }
+
+    .single-countdown-line {
+      font-size: 13px;
       font-weight: 700;
-      opacity: 0.88;
-      margin-bottom: 8px;
+      color: #e7e5e4;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .merged-timer {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(9, 9, 11, 0.22);
-    }
-
-    .mt-cell {
-      background: rgba(9, 9, 11, 0.12);
-      border-radius: 10px;
-      padding: 4px 2px;
-    }
-
-    .mt-cell b {
-      display: block;
-      font-size: 15px;
-      font-weight: 700;
-      color: #09090b;
-    }
-
-    .mt-cell small {
-      font-size: 10px;
-      font-weight: 700;
-      color: #18181b;
-    }
-
+    /* Calm info boxes */
     .info-mini {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -320,26 +248,25 @@
     }
 
     .mini-box {
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.04);
       border-radius: 14px;
       padding: 8px 10px;
       font-size: 11px;
-      box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.16);
     }
 
     .mini-box .lbl {
-      color: #fef08a;
+      color: #d6b24c;
       font-weight: 700;
       display: block;
       margin-bottom: 2px;
-      text-shadow: 0 0 10px rgba(254, 240, 138, 0.65);
     }
 
     .mini-box .val {
-      color: #fffdf7;
-      opacity: 0.94;
+      color: #e7e5e4;
+      opacity: 0.9;
     }
 
+    /* Calm action buttons */
     .actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -358,70 +285,68 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
     }
 
     .map-btn {
-      background: linear-gradient(135deg, #fef9c3, #facc15, #eab308);
+      background: #c89d28;
       color: #09090b;
-      box-shadow: 0 0 18px rgba(254, 240, 138, 0.55);
-      filter: brightness(1.12);
     }
 
     .wa-btn {
-      background: linear-gradient(135deg, #4ade80, #16a34a);
+      background: #15803d;
       color: #ffffff;
     }
 
     .foot-credit {
       margin-top: 10px;
       font-size: 10px;
-      color: #fef08a;
-      opacity: 0.78;
+      color: #a8a29e;
     }
   </style>
 </head>
 <body>
-  <div class="aura"></div>
   <div class="fx-layer" id="fxLayer"></div>
 
   <main class="stage">
     <section class="card">
       <div class="ganesh-wrap">
-        <!-- Golden Lord Ganesha SVG Emblem -->
-        <svg class="ganesh-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Dignified classical gold Ganesha line-relief SVG -->
+        <svg class="ganesh-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="goldGrad" x1="15" y1="10" x2="85" y2="90" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="35%" stop-color="#fef08a"/>
-              <stop offset="70%" stop-color="#facc15"/>
-              <stop offset="100%" stop-color="#eab308"/>
+            <linearGradient id="refinedGold" x1="20" y1="12" x2="100" y2="108" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="50%" stop-color="#eab308"/>
+              <stop offset="100%" stop-color="#b45309"/>
             </linearGradient>
           </defs>
-          <!-- Crown / Mukut -->
-          <path d="M50 10L55 21L66 18L61 28H39L34 18L45 21L50 10Z" fill="url(#goldGrad)"/>
-          <circle cx="50" cy="23" r="3" fill="#ffffff"/>
+          <!-- Subtle halo ring -->
+          <circle cx="60" cy="56" r="38" stroke="url(#refinedGold)" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.65"/>
+          <!-- Traditional Kirita / Crown -->
+          <path d="M44 26L52 14L60 22L68 14L76 26H44Z" stroke="url(#refinedGold)" stroke-width="2.2" fill="rgba(234,179,8,0.14)" stroke-linejoin="round"/>
+          <circle cx="60" cy="12" r="2.5" fill="#fef08a"/>
           <!-- Ears -->
-          <path d="M33 34C21 30 16 42 22 54C26 61 32 58 34 50" stroke="url(#goldGrad)" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M67 34C79 30 84 42 78 54C74 61 68 58 66 50" stroke="url(#goldGrad)" stroke-width="4.5" stroke-linecap="round"/>
-          <!-- Head & Tilak -->
-          <circle cx="50" cy="42" r="16" fill="url(#goldGrad)"/>
-          <path d="M50 29V39" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="44" cy="40" r="2.2" fill="#1c1917"/>
-          <circle cx="56" cy="40" r="2.2" fill="#1c1917"/>
-          <!-- Trunk (Sundh) -->
-          <path d="M50 45C50 56 42 62 46 71C48 75 55 75 57 69" stroke="url(#goldGrad)" stroke-width="5.5" stroke-linecap="round"/>
-          <!-- Modak / Blessing hand -->
-          <path d="M34 62C27 65 25 73 32 77" stroke="url(#goldGrad)" stroke-width="4.2" stroke-linecap="round"/>
-          <path d="M66 62C73 65 75 73 68 77" stroke="url(#goldGrad)" stroke-width="4.2" stroke-linecap="round"/>
-          <!-- Lower lotus base -->
-          <path d="M30 84C38 78 62 78 70 84C64 90 36 90 30 84Z" fill="url(#goldGrad)"/>
+          <path d="M41 42C27 36 20 50 27 66C32 76 40 72 42 62" stroke="url(#refinedGold)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M79 42C93 36 100 50 93 66C88 76 80 72 78 62" stroke="url(#refinedGold)" stroke-width="3" stroke-linecap="round"/>
+          <!-- Head -->
+          <path d="M42 46C42 33 50 27 60 27C70 27 78 33 78 46C78 57 70 63 60 63C50 63 42 57 42 46Z" stroke="url(#refinedGold)" stroke-width="2.6" fill="rgba(234,179,8,0.1)"/>
+          <!-- Tilak & eyes -->
+          <path d="M60 31V42" stroke="#eab308" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="60" cy="36" r="2" fill="#fef08a"/>
+          <path d="M48 45C50 43.5 53 43.5 55 45" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/>
+          <path d="M65 45C67 43.5 70 43.5 72 45" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/>
+          <!-- Graceful Trunk -->
+          <path d="M60 51C60 66 49 72 53 84C55 90 64 90 67 82" stroke="url(#refinedGold)" stroke-width="3.6" stroke-linecap="round"/>
+          <!-- Torso & Lotus base -->
+          <path d="M40 94C42 78 49 72 60 72C71 72 78 78 80 94" stroke="url(#refinedGold)" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M32 98C46 92 74 92 88 98C76 105 44 105 32 98Z" stroke="url(#refinedGold)" stroke-width="2.2" fill="rgba(234,179,8,0.15)"/>
         </svg>
         <div class="mantra">॥ શ્રી ગણેશાય નમઃ ॥</div>
       </div>
 
       <div class="title">શુભ લગ્ન આમંત્રણ</div>
 
+      <!-- ONLY this couple panel shines -->
       <div class="couple-panel">
         <div class="shimmer-name">ચી. કલ્પેશસિંહ</div>
         <div class="sub-line">(પરિવાર વિગત પછી ઉમેરવી)</div>
@@ -432,16 +357,12 @@
         <div class="sub-line">(પરિવાર વિગત પછી ઉમેરવી)</div>
       </div>
 
-      <!-- Merged Date + Countdown -->
+      <!-- Date + single-box countdown (calm) -->
       <div class="date-countdown-box">
         <strong>૧૨ ફેબ્રુઆરી ૨૦૨૭</strong>
         <span class="date-sub">શુભ લગ્ન તારીખ (૧૨/૦૨/૨૦૨૭)</span>
-
-        <div class="merged-timer" id="countdown">
-          <div class="mt-cell"><b id="days">00</b><small>દિવસ</small></div>
-          <div class="mt-cell"><b id="hours">00</b><small>કલાક</small></div>
-          <div class="mt-cell"><b id="minutes">00</b><small>મિનિટ</small></div>
-          <div class="mt-cell"><b id="seconds">00</b><small>સેકન્ડ</small></div>
+        <div class="single-countdown-line" id="countdown">
+          બાકી: <span id="days">00</span> દિવસ • <span id="hours">00</span> કલાક • <span id="minutes">00</span> મિનિટ • <span id="seconds">00</span> સેકન્ડ
         </div>
       </div>
 
@@ -526,8 +447,7 @@
       const diff = targetDate - now;
 
       if (diff <= 0) {
-        document.getElementById("countdown").innerHTML =
-          "<div style='grid-column:span 4;font-size:13px;font-weight:700;color:#09090b;padding:4px;'>શુભ લગ્ન પ્રસંગ શરૂ થઈ ગયો છે!</div>";
+        document.getElementById("countdown").textContent = "શુભ લગ્ન પ્રસંગ શરૂ થઈ ગયો છે!";
         return;
       }
 
