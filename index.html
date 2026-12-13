@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#7f1d1d" />
+  <meta name="theme-color" content="#2b0610" />
   <title>શુભ લગ્ન આમંત્રણ - ચી. કલ્પેશસિંહ & ચી. મીરાબા</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Gujarati:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Gujarati:wght@500;700&display=swap');
 
     * {
       box-sizing: border-box;
@@ -14,385 +14,358 @@
       padding: 0;
     }
 
-    body {
+    html, body {
+      min-height: 100%;
       font-family: 'Noto Serif Gujarati', serif;
-      background: #fdf6ec;
-      color: #3b1c12;
-      line-height: 1.6;
-      padding: 12px;
+      background: radial-gradient(circle at top, #4a0b1d 0%, #1c040c 65%, #0d0206 100%);
+      color: #fff8eb;
+      overflow-x: hidden;
     }
 
-    .invitation-wrapper {
-      max-width: 600px;
-      margin: 0 auto;
-      background: #fffcf7;
-      border: 3px double #b45309;
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(127, 29, 29, 0.12);
+    /* Falling petals & stars layer */
+    .fx-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
       overflow: hidden;
+      z-index: 1;
+    }
+
+    .falling-item {
+      position: absolute;
+      top: -40px;
+      user-select: none;
+      animation: fall linear infinite;
+      filter: drop-shadow(0 0 6px rgba(255, 215, 110, 0.45));
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-40px) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.95;
+      }
+      88% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(105vh) translateX(28px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Single screen centered card */
+    .stage {
       position: relative;
-    }
-
-    .top-banner {
-      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 50%, #7f1d1d 100%);
-      color: #fde68a;
-      text-align: center;
-      padding: 28px 18px 24px;
-      border-bottom: 4px solid #d97706;
-    }
-
-    .ganesh-mantra {
-      font-size: 15px;
-      letter-spacing: 1px;
-      color: #fcd34d;
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    .invite-heading {
-      font-size: 26px;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 4px;
-    }
-
-    .sub-heading {
-      font-size: 14px;
-      color: #fef3c7;
-      opacity: 0.92;
-    }
-
-    .section {
-      padding: 24px 20px;
-      text-align: center;
-    }
-
-    .divider {
+      z-index: 2;
+      min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 12px 0;
-      color: #b45309;
+      padding: 10px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(165deg, rgba(66, 10, 26, 0.92), rgba(28, 4, 12, 0.95));
+      border: 1.5px solid rgba(251, 191, 36, 0.65);
+      border-radius: 22px;
+      padding: 14px 16px;
+      box-shadow:
+        0 0 28px rgba(245, 158, 11, 0.18),
+        0 18px 40px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+      text-align: center;
+    }
+
+    .mantra {
+      font-size: 12px;
+      color: #fcd34d;
+      letter-spacing: 0.5px;
+    }
+
+    .title {
       font-size: 18px;
-    }
-
-    .divider::before,
-    .divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(to right, transparent, #d97706, transparent);
-      margin: 0 12px;
-    }
-
-    .couple-box {
-      background: linear-gradient(to bottom, #fffbeb, #fef3c7);
-      border: 1.5px solid #f59e0b;
-      border-radius: 14px;
-      padding: 22px 14px;
-      margin: 10px 0 18px;
-    }
-
-    .couple-name {
-      font-size: 28px;
       font-weight: 700;
-      color: #7f1d1d;
-    }
-
-    .parent-detail {
-      font-size: 13px;
-      color: #78350f;
-      margin-top: 2px;
-    }
-
-    .weds-badge {
-      display: inline-block;
-      margin: 12px 0;
-      padding: 4px 18px;
-      background: #991b1b;
-      color: #fde68a;
-      border-radius: 20px;
-      font-size: 15px;
-      font-weight: 600;
-      border: 1px solid #d97706;
-    }
-
-    .date-highlight {
-      background: #7f1d1d;
       color: #fff;
-      padding: 16px;
-      border-radius: 12px;
-      margin: 16px 0;
-      border: 1.5px solid #fbbf24;
+      margin: 2px 0 8px;
     }
 
-    .date-highlight .label {
-      font-size: 13px;
-      color: #fde68a;
-      text-transform: uppercase;
+    /* Glowing couple names */
+    .couple-panel {
+      background: rgba(255, 215, 110, 0.07);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 16px;
+      padding: 10px 8px;
+      margin-bottom: 10px;
     }
 
-    .date-highlight .main-date {
-      font-size: 23px;
+    .shimmer-name {
+      font-size: 22px;
       font-weight: 700;
+      background: linear-gradient(
+        110deg,
+        #fbbf24 15%,
+        #ffffff 45%,
+        #f59e0b 65%,
+        #fde68a 85%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shine 3s linear infinite, glowPulse 2.4s ease-in-out infinite alternate;
+      line-height: 1.3;
+    }
+
+    @keyframes shine {
+      to {
+        background-position: 220% center;
+      }
+    }
+
+    @keyframes glowPulse {
+      from {
+        filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.35));
+      }
+      to {
+        filter: drop-shadow(0 0 12px rgba(253, 224, 71, 0.85));
+      }
+    }
+
+    .sub-line {
+      font-size: 11px;
+      color: #f3d59b;
+      opacity: 0.9;
+    }
+
+    .weds-tag {
+      display: inline-block;
       margin: 4px 0;
-      color: #ffffff;
+      padding: 1px 12px;
+      font-size: 11px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #fde68a;
     }
 
-    .date-highlight .day-info {
-      font-size: 14px;
-      color: #fef3c7;
+    .date-strip {
+      background: linear-gradient(90deg, rgba(180, 83, 9, 0.35), rgba(217, 119, 6, 0.55), rgba(180, 83, 9, 0.35));
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      border-radius: 12px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
     }
 
-    /* Countdown */
-    .countdown-grid {
+    .date-strip strong {
+      display: block;
+      font-size: 16px;
+      color: #fff;
+    }
+
+    .date-strip span {
+      font-size: 11px;
+      color: #fde68a;
+    }
+
+    /* Compact countdown */
+    .timer-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin: 16px 0;
+      gap: 6px;
+      margin-bottom: 10px;
     }
 
-    .time-card {
-      background: #fef3c7;
-      border: 1px solid #d97706;
+    .t-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(251, 191, 36, 0.3);
       border-radius: 10px;
-      padding: 10px 4px;
+      padding: 5px 2px;
     }
 
-    .time-card span {
+    .t-box b {
       display: block;
-      font-size: 20px;
-      font-weight: 700;
-      color: #7f1d1d;
-    }
-
-    .time-card small {
-      font-size: 12px;
-      color: #78350f;
-    }
-
-    /* Events */
-    .events-title {
-      font-size: 20px;
-      font-weight: 700;
-      color: #7f1d1d;
-      margin-bottom: 14px;
-    }
-
-    .event-card {
-      background: #fff;
-      border-left: 4px solid #b45309;
-      border-top: 1px solid #fde68a;
-      border-right: 1px solid #fde68a;
-      border-bottom: 1px solid #fde68a;
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 12px;
-      text-align: left;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-    }
-
-    .event-name {
-      font-size: 17px;
-      font-weight: 700;
-      color: #991b1b;
-    }
-
-    .event-time {
-      font-size: 14px;
-      color: #78350f;
-      margin-top: 3px;
-    }
-
-    /* Venue */
-    .venue-box {
-      background: #fef3c7;
-      border: 1px dashed #b45309;
-      border-radius: 12px;
-      padding: 16px;
-      margin-top: 14px;
-    }
-
-    .venue-box h3 {
-      color: #7f1d1d;
-      font-size: 18px;
-      margin-bottom: 6px;
-    }
-
-    .venue-box p {
-      font-size: 14px;
-      color: #451a03;
-    }
-
-    .btn-group {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .btn {
-      display: inline-block;
-      text-decoration: none;
-      padding: 12px 16px;
-      border-radius: 10px;
       font-size: 15px;
-      font-weight: 700;
-      text-align: center;
-      cursor: pointer;
-      border: none;
-    }
-
-    .btn-map {
-      background: #b45309;
-      color: #fff;
-    }
-
-    .btn-wa {
-      background: #15803d;
-      color: #fff;
-    }
-
-    .footer-note {
-      background: #7f1d1d;
-      color: #fde68a;
-      text-align: center;
-      padding: 18px 14px;
-      font-size: 14px;
-    }
-
-    .footer-note strong {
-      display: block;
-      color: #fff;
-      font-size: 16px;
-      margin-bottom: 4px;
-    }
-
-    .dev-credit {
-      margin-top: 10px;
-      font-size: 11px;
       color: #fcd34d;
-      opacity: 0.75;
+    }
+
+    .t-box small {
+      font-size: 10px;
+      color: #f5e6c8;
+    }
+
+    /* Compact placeholders */
+    .info-mini {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      text-align: left;
+      margin-bottom: 10px;
+    }
+
+    .mini-box {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 11px;
+    }
+
+    .mini-box .lbl {
+      color: #fbbf24;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .mini-box .val {
+      color: #f5ebe0;
+      opacity: 0.92;
+    }
+
+    /* Compact buttons */
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .act-btn {
+      padding: 9px 10px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .map-btn {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #1f090f;
+    }
+
+    .wa-btn {
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      color: #fff;
+    }
+
+    .foot-credit {
+      margin-top: 8px;
+      font-size: 10px;
+      color: rgba(253, 230, 138, 0.65);
     }
   </style>
 </head>
 <body>
+  <div class="fx-layer" id="fxLayer"></div>
 
-  <div class="invitation-wrapper">
-    <!-- Top Header -->
-    <div class="top-banner">
-      <div class="ganesh-mantra">॥ શ્રી ગણેશાય નમઃ ॥</div>
-      <div class="invite-heading">શુભ લગ્ન આમંત્રણ</div>
-      <div class="sub-heading">સ્નેહીશ્રી, આપશ્રીને સહર્ષ જણાવવાનું કે અમારા પરિવારમાં શુભ લગ્ન પ્રસંગનું આયોજન કરેલ છે.</div>
-    </div>
+  <main class="stage">
+    <section class="card">
+      <div class="mantra">॥ શ્રી ગણેશાય નમઃ ॥</div>
+      <div class="title">શુભ લગ્ન આમંત્રણ</div>
 
-    <!-- Couple Section -->
-    <div class="section">
-      <div class="couple-box">
-        <div class="couple-name">ચી. કલ્પેશસિંહ</div>
-        <div class="parent-detail">(પિતાશ્રી / પરિવારનું નામ પછી ઉમેરવું)</div>
+      <div class="couple-panel">
+        <div class="shimmer-name">ચી. કલ્પેશસિંહ</div>
+        <div class="sub-line">(પરિવાર વિગત પછી ઉમેરવી)</div>
 
-        <div class="weds-badge">સંગે (Weds)</div>
+        <div class="weds-tag">✦ સંગે ✦</div>
 
-        <div class="couple-name">ચી. મીરાબા</div>
-        <div class="parent-detail">(પિતાશ્રી / પરિવારનું નામ પછી ઉમેરવું)</div>
+        <div class="shimmer-name">ચી. મીરાબા</div>
+        <div class="sub-line">(પરિવાર વિગત પછી ઉમેરવી)</div>
       </div>
 
-      <!-- Date Highlight -->
-      <div class="date-highlight">
-        <div class="label">શુભ લગ્ન તારીખ</div>
-        <div class="main-date">૧૨ ફેબ્રુઆરી ૨૦૨૭</div>
-        <div class="day-info">શુક્રવાર • (મહા સુદ છઠ્ઠ / વિગત મુજબ)</div>
+      <div class="date-strip">
+        <strong>૧૨ ફેબ્રુઆરી ૨૦૨૭</strong>
+        <span>શુભ લગ્ન તારીખ (૧૨/૦૨/૨૦૨૭)</span>
       </div>
 
-      <!-- Countdown Timer -->
-      <div class="countdown-grid" id="countdown">
-        <div class="time-card"><span id="days">00</span><small>દિવસ</small></div>
-        <div class="time-card"><span id="hours">00</span><small>કલાક</small></div>
-        <div class="time-card"><span id="minutes">00</span><small>મિનિટ</small></div>
-        <div class="time-card"><span id="seconds">00</span><small>સેકન્ડ</small></div>
+      <div class="timer-row" id="countdown">
+        <div class="t-box"><b id="days">00</b><small>દિવસ</small></div>
+        <div class="t-box"><b id="hours">00</b><small>કલાક</small></div>
+        <div class="t-box"><b id="minutes">00</b><small>મિનિટ</small></div>
+        <div class="t-box"><b id="seconds">00</b><small>સેકન્ડ</small></div>
       </div>
 
-      <div class="divider">❖</div>
-
-      <!-- Events Section -->
-      <div class="events-title">માંગલિક પ્રસંગો</div>
-
-      <div class="event-card">
-        <div class="event-name">મંડપ મુહૂર્ત અને ગ્રહશાંતિ</div>
-        <div class="event-time">તારીખ અને સમય: (વિગત પછી ઉમેરવામાં આવશે)</div>
+      <div class="info-mini">
+        <div class="mini-box">
+          <span class="lbl">માંગલિક પ્રસંગો</span>
+          <span class="val">(સમય વિગત પછી ઉમેરવી)</span>
+        </div>
+        <div class="mini-box">
+          <span class="lbl">લગ્ન સ્થળ</span>
+          <span class="val">(સ્થળ/ગામ પછી ઉમેરવું)</span>
+        </div>
       </div>
 
-      <div class="event-card">
-        <div class="event-name">રાસ-ગરબા / સંગીત સંધ્યા</div>
-        <div class="event-time">તારીખ અને સમય: (વિગત પછી ઉમેરવામાં આવશે)</div>
+      <div class="actions">
+        <a class="act-btn map-btn" href="https://maps.google.com" target="_blank">📍 લોકેશન</a>
+        <button class="act-btn wa-btn" onclick="shareWhatsApp()">📲 WhatsApp</button>
       </div>
 
-      <div class="event-card">
-        <div class="event-name">શુભ લગ્ન (હસ્તમેળાપ) અને ભોજન સમારંભ</div>
-        <div class="event-time">તારીખ: ૧૨/૦૨/૨૦૨૭ • સમય: (વિગત પછી ઉમેરવામાં આવશે)</div>
-      </div>
-
-      <!-- Venue Section -->
-      <div class="venue-box">
-        <h3>લગ્ન સ્થળ</h3>
-        <p>સ્થળનું નામ અને સરનામું: (પછી ઉમેરવામાં આવશે)</p>
-      </div>
-
-      <!-- Action Buttons -->
-      <div class="btn-group">
-        <a class="btn btn-map" href="https://maps.google.com" target="_blank" id="mapBtn">📍 લગ્ન સ્થળનું લોકેશન (Google Maps)</a>
-        <button class="btn btn-wa" onclick="shareOnWhatsApp()">📲 WhatsApp પર આમંત્રણ શેર કરો</button>
-      </div>
-    </div>
-
-    <!-- Footer -->
-    <div class="footer-note">
-      <strong>નિમંત્રક: (પરિવારનું નામ પછી ઉમેરવું)</strong>
-      <span>સંપર્ક નંબર: (મોબાઈલ નંબર પછી ઉમેરવો)</span>
-      <div class="dev-credit">Digital Invitation • Naresh Bariya</div>
-    </div>
-  </div>
+      <div class="foot-credit">નિમંત્રક: (પછી ઉમેરવું) • Naresh Bariya</div>
+    </section>
+  </main>
 
   <script>
-    // 12 Feb 2027 Countdown
-    const weddingDate = new Date("February 12, 2027 09:00:00").getTime();
+    // Falling flowers and shining stars
+    const fxLayer = document.getElementById("fxLayer");
+    const symbols = ["🌸", "🌺", "🌼", "✨", "⭐", "✦"];
 
-    function updateCountdown() {
+    for (let i = 0; i < 26; i++) {
+      const el = document.createElement("div");
+      el.className = "falling-item";
+      el.textContent = symbols[i % symbols.length];
+      el.style.left = (Math.random() * 100) + "%";
+      el.style.fontSize = (12 + Math.random() * 12) + "px";
+      el.style.animationDuration = (5 + Math.random() * 6) + "s";
+      el.style.animationDelay = (Math.random() * 6) + "s";
+      fxLayer.appendChild(el);
+    }
+
+    // Countdown to 12 Feb 2027
+    const targetDate = new Date("February 12, 2027 09:00:00").getTime();
+
+    function updateTimer() {
       const now = new Date().getTime();
-      const diff = weddingDate - now;
+      const diff = targetDate - now;
 
       if (diff <= 0) {
         document.getElementById("countdown").innerHTML =
-          "<div style='grid-column: span 4; padding: 12px; background: #fef3c7; border-radius: 10px; font-weight: 700; color: #7f1d1d;'>શુભ લગ્ન પ્રસંગ શરૂ થઈ ચૂક્યો છે!</div>";
+          "<div style='grid-column:span 4;font-size:13px;font-weight:700;color:#fde68a;padding:6px;'>શુભ લગ્ન પ્રસંગ શરૂ થઈ ગયો છે!</div>";
         return;
       }
 
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
 
-      document.getElementById("days").textContent = String(days).padStart(2, "0");
-      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+      document.getElementById("days").textContent = String(d).padStart(2, "0");
+      document.getElementById("hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
     }
 
-    setInterval(updateCountdown, 1000);
-    updateCountdown();
+    setInterval(updateTimer, 1000);
+    updateTimer();
 
-    function shareOnWhatsApp() {
-      const pageUrl = window.location.href;
-      const text =
-        "॥ શ્રી ગણેશાય નમઃ ॥\n\n" +
+    function shareWhatsApp() {
+      const msg =
+        "॥ શ્રી ગણેશાય નમઃ ॥\n" +
         "શુભ લગ્ન આમંત્રણ\n" +
-        "ચી. કલ્પેશસિંહ સંગે ચી. મીરાબા\n" +
-        "તારીખ: ૧૨ ફેબ્રુઆરી ૨૦૨૭\n\n" +
-        "સંપૂર્ણ આમંત્રણ પત્રિકા જોવા નીચેની લિંક પર ક્લિક કરો:\n" +
-        pageUrl;
-
-      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+        "ચી. કલ્પેશસિંહ ✦ ચી. મીરાબા\n" +
+        "તારીખ: ૧૨/૦૨/૨૦૨૭\n\n" +
+        window.location.href;
+      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
     }
   </script>
 </body>
